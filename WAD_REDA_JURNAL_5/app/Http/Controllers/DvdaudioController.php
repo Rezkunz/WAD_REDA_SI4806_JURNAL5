@@ -17,9 +17,11 @@ class DvdaudioController extends Controller
     {
         // ambil semua data dvdaudio
         // $dvdaudios = ....
-
+        $dvdaudios = dvdaudio::all();
         // return koleksi dvdaudio
         // return ....
+        return DvdaudioResource::collection($dvdaudios);    
+
     }
 
     /**
@@ -30,21 +32,30 @@ class DvdaudioController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
-            
+            'title' => 'required|string|max:225',
+            'artist' => 'nullable|string',
+            'year' => 'required|integer',
+
         ]);
 
         if ($validator->fails()) {
             return response()->json([
                 // 'success' => false,
+                'message' => 'Please check your request',
                 // 'errors' => ....
+                'erors' => $validator->errors()
             ], 422);
         }
 
         // Buat data dvdaudio
         // $dvdaudio = ....
-
+        $dvdaudio = dvdaudio::create($validator->validated());
         // return dvdaudio yang dibuat sebagai resource
         // return ....
+        return (new DvdaudioResource($dvdaudio))
+        ->addtional(['message' => 'Dvdaudio created successfully'])
+        ->response()
+        ->setStatusCode(201);
 
     }
 
@@ -56,16 +67,22 @@ class DvdaudioController extends Controller
     {
         // Cari data dvdaudio berdasarkan ID
         // $dvdaudio = ....
-
+        $dvdaudio = Dvdaudio::find($id);
         if (!$dvdaudio) {
             return response()->json([
                 // 'success' => false,
+                'message' => 'Please check your request',
                 // 'message' => ....
-            ], 404);
+                'message' => 'Dvdaudio not found'],404);
         }
 
         // return dvdaudio sebagai resource
         // return ....
+        $dvdaudio->update($validator->validated());
+        return (new DvdaudioResource($dvdaudio))
+        ->addtional(['message' => 'Dvdaudio update successfully'])
+        ->response()
+        ->setStatusCode(200);
     }
 
     /**
@@ -76,7 +93,9 @@ class DvdaudioController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
-            
+            'title' => 'sometimes|required|string|max:255',
+            'artist' => 'sometimes|nullable|string',
+            'year' => 'sometimes|required|integer',
         ]);
 
         // Cari data dvdaudio berdasarkan ID
