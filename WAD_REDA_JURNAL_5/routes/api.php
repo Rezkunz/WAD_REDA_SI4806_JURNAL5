@@ -18,11 +18,12 @@ use App\Http\Controllers\AuthController;
 
 
 
-Route::middleware('auth:sanctum')->group(function () {
     /**
      * ============2================
      * user logout route
      */
+
+ 
 
     /**
      * ============4================
@@ -33,10 +34,10 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============5================
      * dvd API routes
      */
+    Route::apiResource('dvds', DvdController::class);
 
     /**
-     * 
-     * ============6================
+     * * ============6================
      * cassette API routes
      */
 
@@ -54,6 +55,4 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============9================
      * dvd audios API routes
      */
-
-});
 
