@@ -18,16 +18,20 @@ use App\Http\Controllers\AuthController;
 
 
 
+
+
 Route::middleware('auth:sanctum')->group(function () {
     /**
      * ============2================
      * user logout route
      */
+     
 
     /**
      * ============4================
      * bluray API routes
      */
+
 
     /**
      * ============5================
@@ -44,6 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============7================
      * vhs API routes
      */
+    Route::apiResource('Vhss',VhsController::class);
 
     /**
      * ============8================
@@ -56,4 +61,3 @@ Route::middleware('auth:sanctum')->group(function () {
      */
 
 });
-
