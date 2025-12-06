@@ -18,7 +18,7 @@ use App\Http\Controllers\AuthController;
 
 
 
-Route::middleware('auth:sanctum')->group(function () {
+// Route::middleware('auth:sanctum')->group(function () {
     /**
      * ============2================
      * user logout route
@@ -28,6 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============4================
      * bluray API routes
      */
+    Route::apiResource('bluray',BlurayController::class);
 
     /**
      * ============5================
@@ -55,5 +56,5 @@ Route::middleware('auth:sanctum')->group(function () {
      * dvd audios API routes
      */
 
-});
+// });
 
